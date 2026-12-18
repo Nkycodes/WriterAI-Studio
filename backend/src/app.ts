@@ -6,29 +6,38 @@ import chaptersRoutes from './routes/chapters.js';
 import projectsRoutes from './routes/projects.js';
 import workspaceRoutes from './routes/workspace.js';
 
+const DEPLOYED_FRONTEND_ORIGINS = ['https://writer-ai-studio.vercel.app'];
+
 export function createApp() {
   const env = getEnv();
-  const allowedOrigins = getAllowedOrigins(env.FRONTEND_URL);
+  const allowedOrigins = Array.from(
+    new Set([...getAllowedOrigins(env.FRONTEND_URL), ...DEPLOYED_FRONTEND_ORIGINS])
+  );
 
   const app = express();
 
-  app.use(
-    cors({
-      origin(origin, callback) {
-        // Allow requests with no Origin header (e.g. curl/server-to-server health checks)
-        if (!origin) {
-          callback(null, true);
-          return;
-        }
-        if (allowedOrigins.includes(origin)) {
-          callback(null, true);
-          return;
-        }
-        callback(new Error('Origin not allowed by CORS'));
-      },
-      credentials: true,
-    })
-  );
+  const corsOptions: cors.CorsOptions = {
+    origin(origin, callback) {
+      // Allow requests with no Origin header (e.g. curl/server-to-server health checks)
+      if (!origin) {
+        callback(null, true);
+        return;
+      }
+      const normalizedOrigin = origin.trim().replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error('Origin not allowed by CORS'));
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+    optionsSuccessStatus: 204,
+  };
+
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
 
   app.use(express.json({ limit: '2mb' }));
 

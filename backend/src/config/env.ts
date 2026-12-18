@@ -57,7 +57,7 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): AppEnv {
 export function getAllowedOrigins(frontendUrl: string): string[] {
   return frontendUrl
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 }
 

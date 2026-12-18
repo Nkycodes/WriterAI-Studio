@@ -51,11 +51,17 @@ router.post('/register', async (req, res: Response) => {
   const email = parsed.data.email.toLowerCase().trim();
   const supabase = getSupabase();
 
-  const { data: existing } = await supabase
+  const { data: existing, error: lookupError } = await supabase
     .from('users')
     .select('id')
     .eq('email', email)
     .maybeSingle();
+
+  if (lookupError) {
+    console.error('[Auth] Supabase lookup error during register:', lookupError.code, lookupError.message);
+    res.status(500).json({ detail: 'Database error while checking existing account.' });
+    return;
+  }
 
   if (existing) {
     res.status(409).json({ detail: 'An account with this email already exists.' });
@@ -80,7 +86,12 @@ router.post('/register', async (req, res: Response) => {
     .single();
 
   if (error || !created) {
-    res.status(500).json({ detail: 'Failed to create user account.' });
+    console.error('[Auth] Supabase insert error during register:', error?.code, error?.message);
+    if (error?.code === '23505') {
+      res.status(409).json({ detail: 'An account with this email already exists.' });
+      return;
+    }
+    res.status(500).json({ detail: error?.message || 'Failed to create user account.' });
     return;
   }
 
@@ -96,11 +107,17 @@ router.post('/login', async (req, res: Response) => {
   }
 
   const email = parsed.data.email.toLowerCase().trim();
-  const { data: user } = await getSupabase()
+  const { data: user, error: lookupError } = await getSupabase()
     .from('users')
     .select('id, email, name, avatar_url, bio, preferences, password_hash, created_at, updated_at')
     .eq('email', email)
     .maybeSingle();
+
+  if (lookupError) {
+    console.error('[Auth] Supabase lookup error during login:', lookupError.code, lookupError.message);
+    res.status(500).json({ detail: 'Database error while verifying credentials.' });
+    return;
+  }
 
   if (!user || !(await verifyPassword(parsed.data.password, user.password_hash))) {
     res.status(401).json({ detail: 'Invalid email or password.' });

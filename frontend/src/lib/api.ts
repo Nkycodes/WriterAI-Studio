@@ -48,10 +48,19 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(buildApiUrl(path), {
-    ...options,
-    headers,
-  });
+  let response: Response;
+  try {
+    response = await fetch(buildApiUrl(path), {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new ApiError(
+      'Unable to reach authentication server. Please verify your network connection and backend availability.',
+      0,
+      'NETWORK_ERROR'
+    );
+  }
 
   const text = await response.text();
   let data: unknown = null;

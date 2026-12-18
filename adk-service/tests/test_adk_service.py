@@ -72,7 +72,7 @@ def test_internal_endpoints_require_service_token(monkeypatch):
         async def fake_ws(**kwargs):
             return {
                 "workflow": "Novel Writing Pipeline",
-                "model": "gemini-2.5-flash",
+                "model": "gemini-3.5-flash-lite",
                 "output_text": "Generated test prose.",
                 "agent_trace": [],
                 "total_duration_ms": 50,

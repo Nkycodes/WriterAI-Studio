@@ -24,7 +24,7 @@ class ADKSettings:
         self.google_genai_use_vertexai: str = (
             os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "FALSE").strip().upper()
         )
-        self.gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+        self.gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     def validate_startup(self) -> None:
         """Validate required configuration at startup without printing any secret values."""

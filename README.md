@@ -93,7 +93,7 @@ SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 ADK_SERVICE_TOKEN=
 GOOGLE_GENAI_USE_VERTEXAI=FALSE
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 > `ADK_SERVICE_TOKEN` must match between `backend/.env` and `adk-service/.env`. Internal ADK endpoints reject requests without a matching `X-ADK-Service-Token` header.
 
@@ -207,4 +207,4 @@ git push -u origin main
   - `SUPABASE_SERVICE_ROLE_KEY` = `<supabase-service-role-key>`
   - `ADK_SERVICE_TOKEN` = `<same-shared-random-service-token>`
   - `GOOGLE_GENAI_USE_VERTEXAI` = `FALSE`
-  - `GEMINI_MODEL` = `gemini-2.5-flash`
+  - `GEMINI_MODEL` = `gemini-3.5-flash-lite`

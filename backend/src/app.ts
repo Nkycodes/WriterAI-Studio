@@ -41,6 +41,14 @@ export function createApp() {
 
   app.use(express.json({ limit: '2mb' }));
 
+  app.get('/', (_req: Request, res: Response) => {
+    res.json({
+      status: 'ok',
+      service: 'WriterAI Studio Node.js Backend',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', async (_req: Request, res: Response) => {
     let adkReachable = false;
     let adkConfigured = false;

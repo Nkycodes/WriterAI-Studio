@@ -1,0 +1,25 @@
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Dependencies & virtual environments
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Build outputs
+dist/
+build/
+
+# Logs, OS & local databases
+*.log
+*.db
+*.sqlite
+.DS_Store
+Thumbs.db
+WPS Cloud Files/
